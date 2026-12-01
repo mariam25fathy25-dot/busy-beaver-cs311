@@ -1,0 +1,65 @@
+Machine: BB2 (2 states, 2 symbols)
+method                             status               hops    ones  block steps  seconds
+naive (1 hop per step)             halted                  6       4            -     0.00
+block engine, cell=1               halted                  6       4            6     0.00
+block + otters, cell=1             halted                  6       4            6     0.00
+All three methods agree: YES
+
+Machine: BB3 (3 states, 2 symbols)
+method                             status               hops    ones  block steps  seconds
+naive (1 hop per step)             halted                 21       5            -     0.00
+block engine, cell=1               halted                 21       5           21     0.00
+block + otters, cell=1             halted                 21       5           21     0.00
+All three methods agree: YES
+
+Machine: BB4 (4 states, 2 symbols)
+method                             status               hops    ones  block steps  seconds
+naive (1 hop per step)             halted                107      13            -     0.00
+block engine, cell=1               halted                107      13          107     0.00
+block + otters, cell=1             halted                107      13          107     0.00
+All three methods agree: YES
+
+Machine: BB5 (5 states, 2 symbols)
+method                             status               hops    ones  block steps  seconds
+naive (1 hop per step)             halted         47,176,870    4098            -     6.62
+block engine, cell=3               halted         47,176,870    4098       26,528     0.02
+block + otters, cell=3             halted         47,176,870    4098          330     0.01
+All three methods agree: YES
+
+  step       hops  configuration
+     0          0   {A}[l] 0 
+     1          1  1 {B}[l] 0 
+     2          2   {A}[r] 1 1
+     3          3   {B}[r] 0 1^2
+     4          4   {A}[r] 0 1^3
+     5          5  1 {B}[l] 1^3 
+     6          6   {C}[r] 1 0 1^2
+     7          7   {D}[r] 0 1 0 1^2
+     8          8  1 {D}[l] 1 0 1^2
+     9          9  1 0 {A}[l] 0 1^2
+    10         10  1 0 1 {B}[l] 1^2 
+    11         11  1 0 {C}[r] 1 0 1
+    12         12  1 {D}[r] 0 1 0 1
+status: running
+
+Machine BB5, cell=3: halted after 47,176,870 hops (330 block steps), 4098 ones
+Rules found (observant otters verified by probe runs):
+  found otter: {A}[r] 000 (111)^Y (001)^X 100  -->  {A}[r] 000 (111)^(Y+5) (001)^(X-3) 100   [hops/rep = 18Y + 54]
+  found otter: 001 {B}[l] (111)^X (001)^Y 100  -->  001 {B}[l] (111)^(X+5) (001)^(Y-3) 100   [hops/rep = 18X + 54]
+  found otter: 001 (111)^X {B}[l] (001)^Y 100  -->  001 (111)^(X+5) {B}[l] (001)^(Y-3) 100   [hops/rep = 18X + 69]
+  found otter: 001 {D}[r] (111)^X 111 (001)^Y 100  -->  001 {D}[r] (111)^(X+5) 111 (001)^(Y-3) 100   [hops/rep = 18X + 69]
+  found otter: {D}[r] 001 (111)^Y (001)^X 100  -->  {D}[r] 001 (111)^(Y+5) (001)^(X-3) 100   [hops/rep = 18Y + 66]
+  found otter: 111 {B}[l] (111)^X (001)^Y 100  -->  111 {B}[l] (111)^(X+5) (001)^(Y-3) 100   [hops/rep = 18X + 66]
+  found otter: (111)^X {B}[l] (001)^Y 100  -->  (111)^(X+5) {B}[l] (001)^(Y-3) 100   [hops/rep = 18X + 63]
+  found otter: {D}[r] (111)^X 111 (001)^Y 100  -->  {D}[r] (111)^(X+5) 111 (001)^(Y-3) 100   [hops/rep = 18X + 63]
+  found otter: {D}[r] 000 (111)^Y (001)^X 100  -->  {D}[r] 000 (111)^(Y+5) (001)^(X-3) 100   [hops/rep = 18Y + 60]
+  found otter: 011 {B}[l] (111)^X (001)^Y 100  -->  011 {B}[l] (111)^(X+5) (001)^(Y-3) 100   [hops/rep = 18X + 60]
+  found otter: 011 (111)^X {B}[l] (001)^Y 100  -->  011 (111)^(X+5) {B}[l] (001)^(Y-3) 100   [hops/rep = 18X + 75]
+Jumps made: 10
+  jump: 6 repetitions at once, +1782 hops
+  jump: 12 repetitions at once, +6948 hops
+  jump: 21 repetitions at once, +20412 hops
+  jump: 36 repetitions at once, +59292 hops
+  jump: 62 repetitions at once, +175398 hops
+  jump: 104 repetitions at once, +489528 hops
+
